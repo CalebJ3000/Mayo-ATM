@@ -1,0 +1,17 @@
+[Unit]
+Description=ATM Mayo server (codes + Arduino dispenser)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/atm-mayo
+EnvironmentFile=/home/pi/atm-mayo/atm.env
+ExecStart=/home/pi/atm-mayo/venv/bin/python3 /home/pi/atm-mayo/server.py
+Restart=always
+RestartSec=3
+SupplementaryGroups=dialout
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+# secrets / local config
+.env
+atm.env
+
+# runtime data created on the Pi
+codes_db.json
+inventory.json
+*.tmp
+
+# build artifacts
+node_modules/
+__pycache__/
+*.pyc
+venv/
+*.zip
