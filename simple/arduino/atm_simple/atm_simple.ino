@@ -30,6 +30,10 @@ const int SPIN_SPEED = 160;
 // Safety limits only. Normally the servo stops when the switch trips, long before these.
 const unsigned long SPIN_TIMEOUT_MS    = 15000;  // no press by now -> FAIL (jam / empty rack / broken switch wire)
 const unsigned long RELEASE_TIMEOUT_MS = 5000;   // paddle stuck on the switch -> FAIL
+// TIMED MODE: set USE_LIMIT_SWITCHES to false and the servo just spins for SPIN_TIME_MS, then stops.
+// No switches needed. Make SPIN_TIME_MS longer/shorter until the item drops out the right distance.
+const bool USE_LIMIT_SWITCHES = false;
+const unsigned long SPIN_TIME_MS = 2500;
 const unsigned long DEBOUNCE_MS        = 30;
 const unsigned long EXTRA_PUSH_MS      = 0;      // keep spinning this long after the trip (tune if needed)
 
@@ -52,6 +56,14 @@ bool dispenseItem(int rack) {
   sv.attach(SERVO_PINS[rack - 1]);
   sv.write(SPIN_SPEED);
   unsigned long start = millis();
+
+  if (!USE_LIMIT_SWITCHES) {                      // timed mode: spin, wait, stop
+    delay(SPIN_TIME_MS);
+    sv.write(SERVO_STOP);
+    delay(200);
+    sv.detach();
+    return true;
+  }
 
   // Phase 1: if the paddle is resting on the switch from last time, spin off it first.
   bool released = true;
